@@ -14,23 +14,22 @@ def annualBalance(balance, annualInterestRate, monthlyPaymentRate):
     monthlyInterestRate = (annualInterestRate / 12.0)
     # print(monthlyInterestRate)
 
-    print("***")
-    print(balance)
-    print(annualInterestRate)
-    print(monthlyPaymentRate)
-    print("Remaining balance: ", (balance - (balance * monthlyPaymentRate)))
-    print("***")
+    # print("***")
+    # print(balance)
+    # print(annualInterestRate)
+    # print(monthlyPaymentRate)
+    # print("Remaining balance: ", (balance - (balance * monthlyPaymentRate) + (balance * monthlyInterestRate)))
+    # print("***")
     
     # For each month, calculate statements on the monthly payment and remaining balance.
     # At the end of 12 months, print out the remaining balance.
     i = 1
     while i <= 12:
         # Monthly unpaid balance = (Previous balance) - (Minimum monthly payment)
-        balance = balance - (balance * monthlyPaymentRate)
-        print("Month", i, " Remaining balance: $", round(balance, 2))
+        balance = (balance - (balance * monthlyPaymentRate))
         # Updated balance each month = (Monthly unpaid balance) + (Monthly interest rate x Monthly unpaid balance)
-        # print(monthlyInterestRate * balance)
-        balance = (monthlyInterestRate * balance)
+        balance = (balance + (balance * monthlyInterestRate))
+        # print("Month", i, " Remaining balance: $", round(balance, 2))
         i += 1
 
     # Be sure to print out no more than two decimal digits of accuracy
