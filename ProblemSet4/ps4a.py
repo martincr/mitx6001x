@@ -72,7 +72,21 @@ def getWordScore(word, n):
     returns: int >= 0
     """
     # TO DO ... <-- Remove this comment when you code this function
-
+    score = 0
+    sum_letter = 0
+    # sum of the points for letters in the word
+    for letter in word:
+        if letter in SCRABBLE_LETTER_VALUES:
+            sum_letter += SCRABBLE_LETTER_VALUES[letter]
+    
+    # multiplied by the length of the word
+    score = sum_letter * len(word)
+    
+    # PLUS 50 points if all n letters are used on the first turn
+    if len(word) == n:
+        return score + 50
+    else:
+        return score
 
 
 #
@@ -110,7 +124,7 @@ def dealHand(n):
     n: int >= 0
     returns: dictionary (string -> int)
     """
-    hand={}
+    hand = {}
     numVowels = n // 3
     
     for i in range(numVowels):
@@ -143,7 +157,11 @@ def updateHand(hand, word):
     returns: dictionary (string -> int)
     """
     # TO DO ... <-- Remove this comment when you code this function
-
+    hand_copy = hand.copy()
+    for i in word:
+        if i in hand_copy:
+            hand_copy[i] -= 1
+    return hand_copy
 
 
 #
@@ -161,7 +179,22 @@ def isValidWord(word, hand, wordList):
     wordList: list of lowercase strings
     """
     # TO DO ... <-- Remove this comment when you code this function
-
+    flag = True
+    
+    hand_copy = hand.copy()
+    if word in wordList:
+        for letter in word:
+            if letter in hand_copy:
+                hand_copy[letter] -= 1
+            else:
+                return False
+                
+        for i in hand_copy.values():
+             if i < 0:
+                flag = False
+        return flag
+    else:
+        return False
 
 #
 # Problem #4: Playing a hand
@@ -175,7 +208,11 @@ def calculateHandlen(hand):
     returns: integer
     """
     # TO DO... <-- Remove this comment when you code this function
-
+    letter_count = 0
+    for letter in hand.keys():
+        for j in range(hand[letter]):
+             letter_count += 1       # print all on the same line
+    return letter_count
 
 
 def playHand(hand, wordList, n):
@@ -202,34 +239,38 @@ def playHand(hand, wordList, n):
     """
     # BEGIN PSEUDOCODE <-- Remove this comment when you code this function; do your coding within the pseudocode (leaving those comments in-place!)
     # Keep track of the total score
-    
+    score = 0
     # As long as there are still letters left in the hand:
-    
+    while calculateHandlen(hand) > 0:
         # Display the hand
-        
+        print("Current Hand:", end=" ")
+        displayHand(hand)
         # Ask user for input
-        
+        guess = str(input("Enter word, or a \".\" to indicate that you are finished: "))
         # If the input is a single period:
-        
+        if guess == ".":
             # End the game (break out of the loop)
-
+            break
             
         # Otherwise (the input is not a single period):
-        
+        else:
             # If the word is not valid:
-            
+            if isValidWord(guess, hand, wordList) == False:
                 # Reject invalid word (print a message followed by a blank line)
-
+                print('Invalid word, please try again.', '\n')
             # Otherwise (the word is valid):
-
+            else:
                 # Tell the user how many points the word earned, and the updated total score, in one line followed by a blank line
-                
+                score += getWordScore(guess, n)
+                print('"' + guess + '"', "earned", getWordScore(guess, n), "points. Total:", score, "points", '\n')
                 # Update the hand 
-                
+                hand = updateHand(hand, guess)
 
     # Game is over (user entered a '.' or ran out of letters), so tell user the total score
-
-
+    if guess == ".":
+        print('Goodbye! Total score:', score, 'points.')
+    else:
+        print('Run out of letters. Total score:', score, 'points.')
 #
 # Problem #5: Playing a game
 # 
@@ -247,6 +288,20 @@ def playGame(wordList):
     2) When done playing the hand, repeat from step 1    
     """
     # TO DO ... <-- Remove this comment when you code this function
+    HAND_SIZE = 7
+    n = HAND_SIZE
+
+    hand_type = str(input("Enter n to deal a new hand, r to replay the last hand, or e to end game: "))
+    if hand_type == "n":
+        pass
+    elif hand_type == "r":
+        pass
+    elif hand_type == "e":
+        return 0
+    else:
+        print("Invalid command.")
+
+
     print("playGame not yet implemented.") # <-- Remove this line when you code the function
    
 
