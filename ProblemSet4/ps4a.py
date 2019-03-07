@@ -291,15 +291,20 @@ def playGame(wordList):
     HAND_SIZE = 7
     n = HAND_SIZE
 
-    hand_type = str(input("Enter n to deal a new hand, r to replay the last hand, or e to end game: "))
-    if hand_type == "n":
-        pass
-    elif hand_type == "r":
-        pass
-    elif hand_type == "e":
-        return 0
-    else:
-        print("Invalid command.")
+    while True:
+        hand_type = str(input("Enter n to deal a new hand, r to replay the last hand, or e to end game: "))
+        if hand_type == "n":
+            hand = dealHand(HAND_SIZE)
+            playHand(hand, wordList, HAND_SIZE)
+        elif hand_type == "r":
+            try:
+                playHand(hand, wordList, HAND_SIZE)  
+            except:
+                print("You have not played a hand yet. Please play a new hand first!")
+        elif hand_type == "e":
+            break
+        else:
+            print("Invalid command.")
 
 
     print("playGame not yet implemented.") # <-- Remove this line when you code the function
